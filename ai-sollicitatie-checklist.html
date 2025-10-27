@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI in Sollicitatieprocedures - Compliance Checklist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+            height: 8px;
+            border-radius: 4px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #4ade80;
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .step-indicator {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            line-height: 60px;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .step-title {
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-yes {
+            background: #4ade80;
+            color: white;
+        }
+
+        .btn-yes:hover {
+            background: #22c55e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 222, 128, 0.4);
+        }
+
+        .btn-no {
+            background: #f87171;
+            color: white;
+        }
+
+        .btn-no:hover {
+            background: #ef4444;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(248, 113, 113, 0.4);
+        }
+
+        .btn-back {
+            background: #94a3b8;
+            color: white;
+            padding: 10px 25px;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .btn-back:hover {
+            background: #64748b;
+        }
+
+        .action-message {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .action-message h3 {
+            color: #92400e;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .action-message p {
+            color: #78350f;
+            font-size: 14px;
+        }
+
+        .warning-message {
+            background: #fee2e2;
+            border-left: 4px solid #dc2626;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .warning-message h3 {
+            color: #991b1b;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .warning-message p {
+            color: #7f1d1d;
+            font-size: 14px;
+        }
+
+        .final-summary {
+            background: #f0f9ff;
+            border: 2px solid #3b82f6;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .final-summary h2 {
+            color: #1e40af;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .action-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .action-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-item strong {
+            color: #1e40af;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            margin-top: 30px;
+            display: block;
+            width: 100%;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+
+            .question-text {
+                font-size: 18px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AI in Sollicitatieprocedures</h1>
+            <p>AVG-conforme implementatie checklist</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="content" id="content">
+            <!-- Content wordt hier dynamisch geladen -->
+        </div>
+    </div>
+
+    <script>
+        const flowchart = {
+            start: {
+                step: "Start",
+                stepNumber: 0,
+                question: "Moet er gebruik worden gemaakt van AI in de sollicitatieprocedures?",
+                yes: { next: "step1" },
+                no: { end: true, message: "Geen actie nodig. Het gebruik van AI in sollicitatieprocedures is niet noodzakelijk." }
+            },
+            step1: {
+                step: "Stap 1",
+                stepNumber: 1,
+                title: "Duidelijk doel en noodzaak",
+                question: "Is het doel van de AI helder omschreven en noodzakelijk voor het sollicitatieproces?",
+                yes: {
+                    action: "Leg het doel vast en motiveer waarom het gebruik van AI nodig is.",
+                    next: "step2"
+                },
+                no: {
+                    action: "Formuleer het doel want zonder een concreet en duidelijk doel is gebruik van AI niet rechtmatig (AVG art. 5).",
+                    warning: true,
+                    then: "Leg het doel vast en motiveer waarom het gebruik van AI nodig is.",
+                    next: "step2"
+                }
+            },
+            step2: {
+                step: "Stap 2",
+                stepNumber: 2,
+                title: "Juridische basis en privacycontrole",
+                question: "Worden er persoonsgegevens verwerkt en is er een geldige rechtsgrond?",
+                yes: {
+                    action: "Voer een Data Protection Impact Assessment (DPIA) uit en leg de verwerkingsgrondslag vast.",
+                    next: "step3"
+                },
+                no: {
+                    end: true,
+                    critical: true,
+                    message: "STOP met het gebruik van AI bij sollicitatieprocedures. Verwerking van persoonsgegevens zonder wettelijke basis is een directe overtreding van de AVG."
+                }
+            },
+            step3: {
+                step: "Stap 3",
+                stepNumber: 3,
+                title: "Leveranciers/externe partijen",
+                question: "Komt het AI systeem van een leverancier/externe partij?",
+                yes: {
+                    action: "Controleer de leverancier/externe partij op beveiliging en de verwerking van persoonsgegevens, want de organisatie is eindverantwoordelijk, ook bij gebruik van externe AI-tools.",
+                    next: "step4"
+                },
+                no: {
+                    action: "Controleer de beveiliging en de verwerking van persoonsgegevens van het eigen systeem.",
+                    next: "step4"
+                }
+            },
+            step4: {
+                step: "Stap 4",
+                stepNumber: 4,
+                title: "Beveiliging en verwerking persoonsgegevens",
+                question: "Worden de persoonsgegevens goed beveiligd?",
+                yes: {
+                    action: "Blijf de beveiligingsmaatregelen periodiek controleren en pas aan indien nodig.",
+                    next: "step5"
+                },
+                no: {
+                    action: "Voer correcte beveiligingsmaatregelen in (met de leverancier).",
+                    warning: true,
+                    then: "Blijf de beveiligingsmaatregelen periodiek controleren en pas aan indien nodig.",
+                    next: "step5"
+                }
+            },
+            step5: {
+                step: "Stap 5",
+                stepNumber: 5,
+                title: "Controle op eerlijkheid en datakwaliteit",
+                question: "Is de dataset representatief, volledig en gecontroleerd op fouten of bias?",
+                yes: {
+                    action: "Bewaar bewijs van biascontroles en voeg deze toe aan het DPIA-rapport.",
+                    next: "step6"
+                },
+                no: {
+                    action: "Voer een datakwaliteitscontrole en bias-test uit of train de AI opnieuw met de juiste en actuele data.",
+                    warning: true,
+                    then: "Bewaar bewijs van biascontroles en voeg deze toe aan het DPIA-rapport.",
+                    next: "step6"
+                }
+            },
+            step6: {
+                step: "Stap 6",
+                stepNumber: 6,
+                title: "Evaluatie en verbetering",
+                question: "Wordt het AI-systeem regelmatig geëvalueerd en worden verbeteringen doorgevoerd?",
+                yes: {
+                    action: "Documenteer resultaten en leg dit vast in de DPIA en beleidsdocumenten.",
+                    next: "step7"
+                },
+                no: {
+                    action: "Evalueer periodiek het AI systeem, denk aan bijv: audits en medewerkersfeedback.",
+                    warning: true,
+                    then: "Documenteer resultaten en leg dit vast in de DPIA en beleidsdocumenten.",
+                    next: "step7"
+                }
+            },
+            step7: {
+                step: "Stap 7",
+                stepNumber: 7,
+                title: "Transparantie richting sollicitanten",
+                question: "Weten sollicitanten dat AI wordt gebruikt en wat de rol daarvan is in het selectieproces?",
+                yes: {
+                    action: "Bevestig dat deze informatie actueel blijft en dat sollicitanten op de hoogte zijn.",
+                    next: "step8"
+                },
+                no: {
+                    action: "Stel communicatie op voor sollicitanten waarin duidelijk wordt uitgelegd welke rol AI speelt. Transparantie is verplicht (AVG art. 13) en zorgt voor meer vertrouwen.",
+                    warning: true,
+                    then: "Bevestig dat deze informatie actueel blijft en dat sollicitanten op de hoogte zijn.",
+                    next: "step8"
+                }
+            },
+            step8: {
+                step: "Stap 8",
+                stepNumber: 8,
+                title: "Menselijke controle bij beslissingen",
+                question: "Neemt de AI (eind)beslissingen over de sollicitatieprocedure die direct impact hebben op de selectie van sollicitanten?",
+                yes: {
+                    action: "Zorg dat een HR-medewerker altijd de eindbeslissing neemt en leg menselijke tussenkomst vast in het proces (AVG art. 22).",
+                    end: true
+                },
+                no: {
+                    action: "Beperk AI tot ondersteunende taken, zoals cv-screening of administratieve verwerking.",
+                    end: true
+                }
+            }
+        };
+
+        let currentStep = "start";
+        let actions = [];
+        let history = [];
+
+        function updateProgress() {
+            const totalSteps = 9;
+            const currentStepNum = flowchart[currentStep].stepNumber || 0;
+            const progress = (currentStepNum / totalSteps) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function renderStep(stepId) {
+            const step = flowchart[stepId];
+            const content = document.getElementById('content');
+            
+            let html = '';
+
+            // Step indicator
+            if (step.stepNumber !== undefined) {
+                html += `
+                    <div class="step-indicator">
+                        <div class="step-number">${step.stepNumber === 0 ? '▶' : step.stepNumber}</div>
+                        <div class="step-title">${step.title || step.step}</div>
+                    </div>
+                `;
+            }
+
+            // Question box
+            html += `
+                <div class="question-box">
+                    <div class="question-text">${step.question}</div>
+                    <div class="button-group">
+                        <button class="btn btn-yes" onclick="handleAnswer('${stepId}', 'yes')">Ja</button>
+                        <button class="btn btn-no" onclick="handleAnswer('${stepId}', 'no')">Nee</button>
+                    </div>
+                </div>
+            `;
+
+            // Back button
+            if (history.length > 0) {
+                html += `<button class="btn btn-back" onclick="goBack()">← Vorige stap</button>`;
+            }
+
+            content.innerHTML = html;
+            updateProgress();
+        }
+
+        function handleAnswer(stepId, answer) {
+            const step = flowchart[stepId];
+            const choice = step[answer];
+
+            // Save to history
+            history.push({ stepId, answer });
+
+            // Handle action
+            if (choice.action) {
+                actions.push({
+                    step: step.step + (step.title ? ': ' + step.title : ''),
+                    action: choice.action,
+                    warning: choice.warning || false
+                });
+
+                // Add 'then' action if exists
+                if (choice.then) {
+                    actions.push({
+                        step: step.step + (step.title ? ': ' + step.title : ''),
+                        action: choice.then,
+                        warning: false
+                    });
+                }
+            }
+
+            // Check for end
+            if (choice.end) {
+                showFinalSummary(choice.message, choice.critical);
+                return;
+            }
+
+            // Show action message and move to next step
+            if (choice.action) {
+                showActionMessage(choice, () => {
+                    currentStep = choice.next;
+                    renderStep(currentStep);
+                });
+            } else {
+                currentStep = choice.next;
+                renderStep(currentStep);
+            }
+        }
+
+        function showActionMessage(choice, callback) {
+            const content = document.getElementById('content');
+            const messageClass = choice.warning ? 'warning-message' : 'action-message';
+            const title = choice.warning ? '⚠️ Actie vereist' : '✓ Actie';
+            
+            let message = `
+                <div class="${messageClass}">
+                    <h3>${title}</h3>
+                    <p>${choice.action}</p>
+            `;
+
+            if (choice.then) {
+                message += `<p style="margin-top: 10px;"><strong>Daarna:</strong> ${choice.then}</p>`;
+            }
+
+            message += `
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-yes" onclick="continueFlow()">Ga verder →</button>
+                </div>
+            `;
+
+            content.innerHTML += message;
+
+            window.continueFlow = callback;
+        }
+
+        function showFinalSummary(endMessage, critical) {
+            const content = document.getElementById('content');
+            
+            let html = '<div class="final-summary">';
+            
+            if (critical) {
+                html += `
+                    <div class="warning-message" style="margin-bottom: 30px;">
+                        <h3>⛔ Kritieke waarschuwing</h3>
+                        <p>${endMessage}</p>
+                    </div>
+                `;
+            } else if (endMessage) {
+                html += `<h2>✓ Proces voltooid</h2>
+                         <p style="text-align: center; color: #1e40af; margin-bottom: 20px;">${endMessage}</p>`;
+            } else {
+                html += '<h2>📋 Actielijst voor implementatie</h2>';
+                html += '<p style="text-align: center; color: #1e40af; margin-bottom: 20px;">Verwerk de volgende acties om AVG-compliant te zijn:</p>';
+            }
+
+            if (actions.length > 0 && !critical) {
+                html += '<ul class="action-list">';
+                actions.forEach((item, index) => {
+                    const icon = item.warning ? '⚠️' : '✓';
+                    html += `
+                        <li class="action-item">
+                            <strong>${icon} ${item.step}</strong>
+                            ${item.action}
+                        </li>
+                    `;
+                });
+                html += '</ul>';
+            }
+
+            html += '<button class="btn restart-btn" onclick="restart()">↻ Opnieuw beginnen</button>';
+            html += '</div>';
+
+            content.innerHTML = html;
+            document.getElementById('progressBar').style.width = '100%';
+        }
+
+        function goBack() {
+            if (history.length === 0) return;
+
+            // Remove last entry from history
+            history.pop();
+
+            // Remove last action(s) - might be 1 or 2 actions
+            if (actions.length > 0) {
+                const lastAction = actions[actions.length - 1];
+                actions.pop();
+                
+                // Check if there was a 'then' action (will have same step name)
+                if (actions.length > 0 && actions[actions.length - 1].step === lastAction.step) {
+                    actions.pop();
+                }
+            }
+
+            // Get previous step or start
+            if (history.length > 0) {
+                const previous = history[history.length - 1];
+                currentStep = previous.stepId;
+                history.pop(); // Remove it again as renderStep will re-add it
+            } else {
+                currentStep = "start";
+            }
+
+            renderStep(currentStep);
+        }
+
+        function restart() {
+            currentStep = "start";
+            actions = [];
+            history = [];
+            renderStep(currentStep);
+        }
+
+        // Start the application
+        renderStep(currentStep);
+    </script>
+</body>
+</html>
